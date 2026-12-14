@@ -1,49 +1,94 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SiPython, SiTensorflow, SiPytorch, SiFastapi, SiMongodb, SiDocker, SiNumpy, SiPandas, SiScikitlearn, SiKubernetes, SiGooglecloud, SiAmazonwebservices, SiGit } from "react-icons/si";
-import { TbBrain, TbSql, TbRobot, TbCloud } from "react-icons/tb";
+import {
+	SiPython, SiTensorflow, SiPytorch, SiFastapi, SiDocker, SiNumpy, SiPandas, SiScikitlearn,
+	SiGooglecloud, SiAmazonwebservices, SiGit, SiLangchain, SiOpenai, SiFlask, SiPostgresql,
+	SiCplusplus, SiC, SiJavascript, SiGithubactions, SiOpencv, SiHuggingface, SiStreamlit,
+	SiArduino, SiFigma, SiWordpress, SiGnubash, SiOpennebula, SiSpacy, SiPlotly,
+} from "react-icons/si";
+import {
+	TbBrain, TbRobot, TbCloud, TbApi, TbVectorTriangle, TbMicrophone, TbHierarchy2,
+	TbBrandPowershell, TbCpu, TbEar, TbTools, TbServer2,
+} from "react-icons/tb";
+
+const ic = "w-4 h-4";
 
 const skills = [
 	{
 		category: "AI / ML",
 		icon: <TbBrain className="w-5 h-5" />,
 		items: [
-			{ name: "TensorFlow", icon: <SiTensorflow className="w-4 h-4" />, level: 90 },
-			{ name: "PyTorch", icon: <SiPytorch className="w-4 h-4" />, level: 85 },
-			{ name: "Agentic AI", icon: <TbRobot className="w-4 h-4" />, level: 88 },
-			{ name: "LangChain", icon: <TbBrain className="w-4 h-4" />, level: 92 },
-			{ name: "Scikit-learn", icon: <SiScikitlearn className="w-4 h-4" />, level: 90 },
+			{ name: "LLMs", icon: <SiOpenai className={ic} />, level: 92 },
+			{ name: "RAG Systems", icon: <TbVectorTriangle className={ic} />, level: 92 },
+			{ name: "LangChain", icon: <SiLangchain className={ic} />, level: 92 },
+			{ name: "Multi-Agent AI", icon: <TbRobot className={ic} />, level: 88 },
+			{ name: "Vector Databases", icon: <TbVectorTriangle className={ic} />, level: 85 },
+			{ name: "TensorFlow / Keras", icon: <SiTensorflow className={ic} />, level: 88 },
+			{ name: "PyTorch", icon: <SiPytorch className={ic} />, level: 82 },
+			{ name: "CNNs", icon: <TbCpu className={ic} />, level: 85 },
+			{ name: "NLP", icon: <TbEar className={ic} />, level: 88 },
+			{ name: "Whisper", icon: <TbMicrophone className={ic} />, level: 80 },
+			{ name: "Hugging Face", icon: <SiHuggingface className={ic} />, level: 82 },
+			{ name: "Scikit-learn", icon: <SiScikitlearn className={ic} />, level: 88 },
+			{ name: "OpenCV", icon: <SiOpencv className={ic} />, level: 78 },
+			{ name: "spaCy", icon: <SiSpacy className={ic} />, level: 78 },
+		],
+	},
+	{
+		category: "Programming",
+		icon: <SiPython className="w-5 h-5" />,
+		items: [
+			{ name: "Python", icon: <SiPython className={ic} />, level: 95 },
+			{ name: "C++", icon: <SiCplusplus className={ic} />, level: 75 },
+			{ name: "C", icon: <SiC className={ic} />, level: 75 },
+			{ name: "JavaScript", icon: <SiJavascript className={ic} />, level: 70 },
 		],
 	},
 	{
 		category: "Backend",
 		icon: <SiFastapi className="w-5 h-5" />,
 		items: [
-			{ name: "Python", icon: <SiPython className="w-4 h-4" />, level: 95 },
-			{ name: "FastAPI", icon: <SiFastapi className="w-4 h-4" />, level: 92 },
-			{ name: "SQL", icon: <TbSql className="w-4 h-4" />, level: 85 },
-			{ name: "MongoDB", icon: <SiMongodb className="w-4 h-4" />, level: 80 },
-		],
-	},
-	{
-		category: "Data & Tools",
-		icon: <SiPandas className="w-5 h-5" />,
-		items: [
-			{ name: "Pandas", icon: <SiPandas className="w-4 h-4" />, level: 92 },
-			{ name: "NumPy", icon: <SiNumpy className="w-4 h-4" />, level: 90 },
-			{ name: "Docker", icon: <SiDocker className="w-4 h-4" />, level: 82 },
-			{ name: "Git", icon: <SiGit className="w-4 h-4" />, level: 88 },
+			{ name: "FastAPI", icon: <SiFastapi className={ic} />, level: 94 },
+			{ name: "Flask", icon: <SiFlask className={ic} />, level: 82 },
+			{ name: "REST APIs", icon: <TbApi className={ic} />, level: 92 },
+			{ name: "Microservices", icon: <TbHierarchy2 className={ic} />, level: 85 },
+			{ name: "PostgreSQL", icon: <SiPostgresql className={ic} />, level: 85 },
 		],
 	},
 	{
 		category: "Cloud & DevOps",
 		icon: <TbCloud className="w-5 h-5" />,
 		items: [
-			{ name: "AWS", icon: <SiAmazonwebservices className="w-4 h-4" />, level: 78 },
-			{ name: "GCP", icon: <SiGooglecloud className="w-4 h-4" />, level: 82 },
-			{ name: "Kubernetes", icon: <SiKubernetes className="w-4 h-4" />, level: 72 },
-			{ name: "CI/CD", icon: <TbCloud className="w-4 h-4" />, level: 80 },
+			{ name: "AWS (EC2, Lambda, S3)", icon: <SiAmazonwebservices className={ic} />, level: 82 },
+			{ name: "Google Vertex AI", icon: <SiGooglecloud className={ic} />, level: 78 },
+			{ name: "Docker", icon: <SiDocker className={ic} />, level: 85 },
+			{ name: "GitHub Actions", icon: <SiGithubactions className={ic} />, level: 80 },
+			{ name: "OpenNebula", icon: <SiOpennebula className={ic} />, level: 70 },
+			{ name: "PowerShell", icon: <TbBrandPowershell className={ic} />, level: 75 },
+			{ name: "Shell Scripting", icon: <SiGnubash className={ic} />, level: 78 },
+		],
+	},
+	{
+		category: "Data & Libraries",
+		icon: <SiPandas className="w-5 h-5" />,
+		items: [
+			{ name: "Pandas", icon: <SiPandas className={ic} />, level: 90 },
+			{ name: "NumPy", icon: <SiNumpy className={ic} />, level: 90 },
+			{ name: "Plotly", icon: <SiPlotly className={ic} />, level: 75 },
+			{ name: "Streamlit", icon: <SiStreamlit className={ic} />, level: 85 },
+		],
+	},
+	{
+		category: "Tools",
+		icon: <TbTools className="w-5 h-5" />,
+		items: [
+			{ name: "Git", icon: <SiGit className={ic} />, level: 90 },
+			{ name: "MATLAB", icon: <TbCpu className={ic} />, level: 70 },
+			{ name: "Arduino", icon: <SiArduino className={ic} />, level: 72 },
+			{ name: "Vivado", icon: <TbServer2 className={ic} />, level: 65 },
+			{ name: "WordPress", icon: <SiWordpress className={ic} />, level: 70 },
+			{ name: "Figma", icon: <SiFigma className={ic} />, level: 70 },
 		],
 	},
 ];

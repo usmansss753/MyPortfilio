@@ -1,0 +1,56 @@
+[
+  {
+    "type": "profile",
+    "name": "Muhammad Usman",
+    "title": "AI Engineer — LLM Systems, Voice AI, Backend AI Infrastructure",
+    "summary": "AI Engineer with experience building intelligent automation systems using Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and real-time conversational AI agents. Skilled in designing scalable AI backends, deploying production-grade APIs, and integrating AI systems into enterprise platforms. Experienced in AI-powered recruitment automation, real-time voice agents, healthcare AI solutions, and educational AI platforms."
+  },
+  {
+    "type": "experience",
+    "role": "AI Engineer",
+    "company": "CareCloud (MTBC)",
+    "period": "Sep 2025 - Present",
+    "highlights": [
+      "Developed AI-powered automation systems for healthcare and enterprise workflows.",
+      "Built scalable backend APIs using FastAPI for AI-driven applications.",
+      "Designed and deployed LLM-powered systems including AI recruiters, conversational agents, and automated content generation tools.",
+      "Integrated AI pipelines with databases, vector stores, and cloud infrastructure."
+    ]
+  },
+  {
+    "type": "experience",
+    "role": "AI Engineering Intern",
+    "company": "CareCloud (MTBC)",
+    "period": "Aug 2025 - Sep 2025",
+    "highlights": [
+      "Assisted in building AI modules for healthcare analytics and automation.",
+      "Developed APIs for medical data processing and analytics.",
+      "Worked on transformer-based models for automated clinical report generation."
+    ]
+  },
+  {
+    "type": "education",
+    "degree": "B.S. Computer Engineering",
+    "institution": "Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI)",
+    "period": "2021 - 2025",
+    "coursework": ["Machine Learning", "Computer Vision", "Digital Signal Processing"]
+  },
+  {
+    "type": "achievements",
+    "items": [
+      "AI Project Excellence Award for developing innovative educational AI systems.",
+      "Developed a real-time AI health risk analyzer integrated with medical kiosks.",
+      "Beaconhouse Inter-Cup Badminton Champion."
+    ]
+  },
+  {
+    "type": "professional-projects",
+    "projects": [
+      {"name": "AI Recruiter", "description": "AI-powered recruitment platform that ranks resumes against job descriptions with LLM-based semantic analysis, runs real-time AI voice interviews (LiveKit + OpenAI), on FastAPI and PostgreSQL.", "tech": ["Python", "FastAPI", "PostgreSQL", "OpenAI", "LiveKit"]},
+      {"name": "AI Medical Coding Platform", "description": "Multi-agent system using Hierarchical RAG, multi-corpus retrieval and a configurable rules engine in a microservices architecture to automate ICD/CPT coding; ~80% coding accuracy.", "tech": ["Python", "FastAPI", "LangChain", "OpenAI GPT", "RAG", "PostgreSQL", "Docker"]},
+      {"name": "Smart Learn", "description": "AI-powered learning platform with a real-time voice AI tutor restricted to the curriculum, RAG-generated lectures/quizzes/study plans, adaptive testing, accent learning, speech therapy, AI video lectures, and role-based dashboards.", "tech": ["Python", "FastAPI", "PostgreSQL", "React", "OpenAI GPT", "LangChain", "WebSockets", "HuggingFace", "spaCy", "JWT", "OAuth2"]},
+      {"name": "AI Health Risk Analyzer", "description": "Health risk assessment system integrated with IoT medical kiosks; processes vital signs into automated risk reports using serverless AWS Lambda pipelines.", "tech": ["Python", "FastAPI", "AWS", "PostgreSQL"]},
+      {"name": "ADHD Diagnostic System", "description": "CNN that classifies ADHD subtypes from MRI brain imaging data, with medical image preprocessing and deep learning pipelines.", "tech": ["TensorFlow", "Keras", "OpenCV", "NumPy"]}
+    ]
+  }
+]

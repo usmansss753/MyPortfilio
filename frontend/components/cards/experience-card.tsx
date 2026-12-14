@@ -4,39 +4,29 @@ import { motion } from "framer-motion";
 
 const experiences = [
 	{
-		company: "CareCloud",
+		company: "CareCloud (MTBC)",
 		role: "AI Engineer",
-		period: "Jul 2025 — Present",
+		period: "Sep 2025 — Present",
 		isCurrent: true,
 		highlights: [
-			"Led automation of healthcare RCM softwares, improving operational efficiency",
-			"Designed and deployed AI-based solutions for healthcare applications",
-			"Built scalable architecture using async programming, multiprocessing & multithreading",
+			"Developed AI-powered automation systems for healthcare and enterprise workflows",
+			"Built scalable backend APIs using FastAPI for AI-driven applications",
+			"Designed and deployed LLM-powered systems including AI recruiters, conversational agents, and automated content generation tools",
+			"Integrated AI pipelines with databases, vector stores, and cloud infrastructure",
 		],
-		tags: ["Python", "FastAPI", "LLMs", "Healthcare AI", "Async"],
+		tags: ["Python", "FastAPI", "LLMs", "RAG", "Vector Stores", "Healthcare AI"],
 	},
 	{
-		company: "Automotive Artificial Intelligence (AAI)",
-		role: "AI Developer",
-		period: "Feb 2025 — Jun 2025",
+		company: "CareCloud (MTBC)",
+		role: "AI Engineering Intern",
+		period: "Aug 2025 — Sep 2025",
 		isCurrent: false,
 		highlights: [
-			"Developed intelligent text autocompletion system using Large Language Models",
-			"Built backend services with FastAPI: auth, profiles, session handling",
+			"Assisted in building AI modules for healthcare analytics and automation",
+			"Developed APIs for medical data processing and analytics",
+			"Worked on transformer-based models for automated clinical report generation",
 		],
-		tags: ["LLMs", "FastAPI", "NLP", "REST APIs"],
-	},
-	{
-		company: "CARE Pvt. Ltd. – Center for Advanced Research in Engineering",
-		role: "Software Intern",
-		period: "Aug 2024 — Oct 2024",
-		isCurrent: false,
-		highlights: [
-			"Designed UX workflows for Seller & Customer Portals",
-			"Architected database ERD with 30+ entities",
-			"Worked on AI modules: GANs, ResNet, MLP, Random Forest",
-		],
-		tags: ["GANs", "ResNet", "ERD Design", "Full Stack"],
+		tags: ["Transformers", "FastAPI", "Healthcare Analytics", "REST APIs"],
 	},
 ];
 

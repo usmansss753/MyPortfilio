@@ -1,21 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import Lenis from "@studio-freight/lenis";
 import { ChatbotCard } from "@/components/cards/chatbot-card";
 import { ProjectsCard } from "@/components/cards/projects-card";
 import { SkillsCard } from "@/components/cards/skills-card";
 import { ExperienceCard } from "@/components/cards/experience-card";
-import { CertificationsCard } from "@/components/cards/certifications-card";
-import { PublicationsCard } from "@/components/cards/publications-card";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Download, Github, Linkedin, MessageSquare, FolderGit2, Zap, Briefcase, Award, BookOpen } from "lucide-react";
-import { SiPython, SiMongodb, SiFastapi, SiTensorflow, SiPytorch } from "react-icons/si";
+import { Download, Github, Linkedin, MessageSquare, FolderGit2, Zap, Briefcase } from "lucide-react";
+import { SiPython, SiLangchain, SiFastapi, SiTensorflow, SiPytorch } from "react-icons/si";
 import { TbBrain, TbSql, TbSparkles, TbRobot } from "react-icons/tb";
 import { useAudio } from "@/components/audio-provider";
 
-type CardType = "chatbot" | "projects" | "skills" | "experience" | "certifications" | "publications" | null;
+type CardType = "chatbot" | "projects" | "skills" | "experience" | null;
 
 const cards = [
 	{ id: "hero", label: "Home" },
@@ -28,15 +26,11 @@ const cards = [
 function ProgressIndicator({
 	progress,
 	labels,
-	swipePhase,
 }: {
 	progress: number;
 	labels: string[];
-	swipePhase: number;
 }) {
 	const activeIndex = Math.min(Math.floor(progress * labels.length), labels.length - 1);
-	// How many hidden sections remain beyond the current phase view
-	const hiddenCount = 2 - swipePhase;
 
 	return (
 		<div className="flex items-center gap-3">
@@ -61,22 +55,6 @@ function ProgressIndicator({
 					</div>
 				);
 			})}
-			{/* Trailing hint dots — fade smoothly as phases reveal content */}
-			<div className={`flex items-center gap-1.5 transition-all duration-500 ${hiddenCount > 0 ? 'opacity-100' : 'opacity-0 w-0 overflow-hidden'}`}>
-				<div className="w-4 h-px bg-border/60" />
-				<div className="flex items-center gap-1">
-					{[0, 1].map((dot) => (
-						<div
-							key={dot}
-							className={`rounded-full transition-all duration-500 ${
-								dot < hiddenCount
-									? 'w-1.5 h-1.5 bg-foreground/25'
-									: 'w-1 h-1 bg-foreground/8'
-							}`}
-						/>
-					))}
-				</div>
-			</div>
 		</div>
 	);
 }
@@ -85,7 +63,6 @@ export default function Home() {
 	const [activeCard, setActiveCard] = useState<CardType>(null);
 	const [mounted, setMounted] = useState(false);
 	const [scrollProgress, setScrollProgress] = useState(0);
-	const [swipePhase, setSwipePhase] = useState(0);
 	const { playSound } = useAudio();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const lenisRef = useRef<Lenis | null>(null);
@@ -190,113 +167,6 @@ export default function Home() {
 		};
 	}, [mounted, activeCard]);
 
-	// Edge scroll/swipe detection for phase transitions
-	// KEY RULE: When swipePhase > 0, ALL backward scroll is BLOCKED until phases revert to 0.
-	// Forward advance uses dwell + gesture threshold so it doesn't trigger during normal scrolling.
-	useEffect(() => {
-		if (!mounted || activeCard) return;
-		const container = containerRef.current;
-		if (!container) return;
-
-		let locked = false;
-		let edgeDwellTimer: ReturnType<typeof setTimeout> | null = null;
-		let atEdge = false;
-		let gestureDelta = 0;
-		let backDelta = 0;
-		let touchStartX = 0;
-
-		const DWELL_MS = 300;
-		const GESTURE_THRESHOLD = 250;
-		const BACK_THRESHOLD = 120;       // lower threshold for going back (feels more responsive)
-		const LOCK_MS = 800;
-
-		const isAtRightEdge = () => {
-			const maxScroll = container.scrollWidth - container.clientWidth;
-			return container.scrollLeft >= maxScroll - 10;
-		};
-
-		const triggerPhase = (direction: 1 | -1) => {
-			locked = true;
-			atEdge = false;
-			gestureDelta = 0;
-			backDelta = 0;
-			if (edgeDwellTimer) { clearTimeout(edgeDwellTimer); edgeDwellTimer = null; }
-			setSwipePhase(prev => Math.max(0, Math.min(2, prev + direction)));
-			setTimeout(() => { locked = false; atEdge = false; gestureDelta = 0; backDelta = 0; }, LOCK_MS);
-		};
-
-		const handleWheel = (e: WheelEvent) => {
-			const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-
-			// CRITICAL: When swipePhase > 0 and user scrolls backward, BLOCK the scroll
-			// and consume it to revert phases. This prevents the page from scrolling left
-			// before all phases are unwound back to 0.
-			if (swipePhase > 0 && delta < 0) {
-				e.preventDefault();
-				e.stopPropagation();
-				if (locked) return;
-				backDelta += Math.abs(delta);
-				if (backDelta >= BACK_THRESHOLD) {
-					triggerPhase(-1);
-				}
-				return;
-			}
-
-			// Normal forward phase advance logic (only at the right edge with dwell)
-			if (locked) return;
-
-			if (!isAtRightEdge()) {
-				atEdge = false;
-				gestureDelta = 0;
-				if (edgeDwellTimer) { clearTimeout(edgeDwellTimer); edgeDwellTimer = null; }
-				return;
-			}
-
-			// At the right edge
-			if (!atEdge && !edgeDwellTimer) {
-				edgeDwellTimer = setTimeout(() => {
-					atEdge = true;
-					gestureDelta = 0;
-				}, DWELL_MS);
-				return;
-			}
-
-			if (!atEdge) return;
-
-			gestureDelta += delta;
-
-			if (gestureDelta >= GESTURE_THRESHOLD && swipePhase < 2) {
-				triggerPhase(1);
-			}
-		};
-
-		const handleTouchStart = (e: TouchEvent) => { touchStartX = e.touches[0].clientX; };
-		const handleTouchEnd = (e: TouchEvent) => {
-			if (locked) return;
-			const deltaX = touchStartX - e.changedTouches[0].clientX;
-
-			// Forward: only at right edge
-			if (deltaX > 100 && isAtRightEdge() && swipePhase < 2) {
-				triggerPhase(1);
-			}
-			// Backward: always intercept while phase > 0
-			else if (deltaX < -80 && swipePhase > 0) {
-				triggerPhase(-1);
-			}
-		};
-
-		// MUST be non-passive so we can preventDefault() on backward scroll when phase > 0
-		container.addEventListener('wheel', handleWheel, { passive: false });
-		container.addEventListener('touchstart', handleTouchStart, { passive: true });
-		container.addEventListener('touchend', handleTouchEnd, { passive: true });
-
-		return () => {
-			container.removeEventListener('wheel', handleWheel);
-			container.removeEventListener('touchstart', handleTouchStart);
-			container.removeEventListener('touchend', handleTouchEnd);
-			if (edgeDwellTimer) clearTimeout(edgeDwellTimer);
-		};
-	}, [mounted, activeCard, swipePhase]);
 
 	// Throttled cursor movement
 	useEffect(() => {
@@ -360,7 +230,7 @@ export default function Home() {
 			const url = window.URL.createObjectURL(blob);
 			const a = document.createElement('a');
 			a.href = url;
-			a.download = 'Syed_Afraz_CV.pdf';
+			a.download = 'Muhammad_Usman_CV.pdf';
 			document.body.appendChild(a);
 			a.click();
 			
@@ -377,12 +247,7 @@ export default function Home() {
 		}
 	};
 
-	// Dynamic section labels based on swipe phase
-	const currentSectionLabels = swipePhase === 1 
-		? ["Home", "AI Chat", "Projects", "Skills", "Certs"] 
-		: swipePhase === 2 
-			? ["Home", "AI Chat", "Projects", "Certs", "Pubs"]
-			: ["Home", "AI Chat", "Projects", "Skills", "Experience"];
+	const currentSectionLabels = ["Home", "AI Chat", "Projects", "Skills", "Experience"];
 
 	if (!mounted) {
 		return null;
@@ -396,7 +261,7 @@ export default function Home() {
 			{/* Progress bar with stronger backdrop blur */}
 			{!activeCard && (
 				<div className="fixed top-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-white/90 dark:bg-card/90 backdrop-blur-xl shadow-lg">
-					<ProgressIndicator progress={scrollProgress} labels={currentSectionLabels} swipePhase={swipePhase} />
+					<ProgressIndicator progress={scrollProgress} labels={currentSectionLabels} />
 				</div>
 			)}
 
@@ -444,13 +309,13 @@ export default function Home() {
 								{/* Name + Social Links */}
 								<div className="mb-2 mt-10">
 									<h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium leading-tight tracking-tight mb-6">
-										Syed Afraz
+										Muhammad Usman
 									</h1>
 
 									{/* Social Links below name */}
 									<div className="flex items-center gap-2">
 										<motion.a
-											href="https://github.com/Shah-Afraz411"
+											href="https://github.com/usmansss753"
 											target="_blank"
 											rel="noopener noreferrer"
 											className="flex items-center justify-center w-10 h-10 rounded-full border border-border bg-background hover:border-foreground/40 hover:bg-foreground/5 transition-all"
@@ -465,7 +330,7 @@ export default function Home() {
 										</motion.a>
 										
 										<motion.a
-											href="https://www.linkedin.com/in/syed-afraz-shah/"
+											href="https://www.linkedin.com/in/muhammad-usman-382137318/"
 											target="_blank"
 											rel="noopener noreferrer"
 											className="flex items-center justify-center w-10 h-10 rounded-full border border-border bg-background hover:border-foreground/40 hover:bg-foreground/5 transition-all"
@@ -482,7 +347,7 @@ export default function Home() {
 								</div>
 
 									<p className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 max-w-2xl">
-										AI Engineer & ML Specialist building scalable intelligent systems
+										AI Engineer building LLM systems, voice AI & scalable backend AI infrastructure
 									</p>
 									
 									{/* Action Buttons */}
@@ -499,12 +364,12 @@ export default function Home() {
 										</motion.button>
 										
 										<motion.a
-											href="mailto:syedafrazshah1100@gmail.com?subject=I%20saw%20your%20Portfolio"
+											href="mailto:usmansss753@gmail.com?subject=I%20saw%20your%20Portfolio"
 											className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all text-base font-medium shadow-lg hover:shadow-xl"
 											whileHover={{ scale: 1.05, y: -2 }}
 											whileTap={{ scale: 0.95 }}
 											transition={{ type: "spring", stiffness: 400, damping: 10 }}
-											aria-label="Send email to Syed Afraz"
+											aria-label="Send email to Muhammad Usman"
 										>
 											<span>Get in Touch</span>
 											<motion.span 
@@ -588,8 +453,8 @@ export default function Home() {
 											whileHover={{ scale: 1.1, y: -2 }}
 											transition={{ type: "spring", stiffness: 400, damping: 10 }}
 										>
-											<SiMongodb className="w-3.5 h-3.5" />
-											<span>MongoDB</span>
+											<SiLangchain className="w-3.5 h-3.5" />
+											<span>LangChain</span>
 										</motion.span>
 									</div>
 								</motion.div>
@@ -626,7 +491,7 @@ export default function Home() {
 													<span className="text-xs">You</span>
 												</div>
 												<div className="px-4 py-2.5 rounded-2xl bg-foreground/5 border border-border text-sm text-muted-foreground">
-													What projects has Afraz worked on?
+													What projects has Usman worked on?
 												</div>
 											</div>
 											<div className="flex items-start gap-3">
@@ -634,7 +499,7 @@ export default function Home() {
 													<TbSparkles className="w-3.5 h-3.5" />
 												</div>
 												<div className="px-4 py-2.5 rounded-2xl bg-foreground/5 border border-border text-sm text-muted-foreground">
-													Afraz has built several AI/ML projects including...
+													Usman has built several AI/ML projects including...
 												</div>
 											</div>
 										</div>
@@ -700,18 +565,16 @@ export default function Home() {
 							</motion.div>
 						</section>
 
-						{/* Dynamic Card - Position 4 (Skills / Certifications) */}
+						{/* Dynamic Card - Position 4 (Skills) */}
 						<section className="flex-shrink-0 w-[90vw] sm:w-[76vw] md:w-[66vw] h-screen flex items-center px-4">
 							<motion.div
-								onClick={() => { playSound("navigate"); savedScrollRef.current = containerRef.current?.scrollLeft ?? 0; savedProgressRef.current = scrollProgress; setActiveCard(swipePhase < 2 ? "skills" : "certifications"); }}
+								onClick={() => { playSound("navigate"); savedScrollRef.current = containerRef.current?.scrollLeft ?? 0; savedProgressRef.current = scrollProgress; setActiveCard("skills"); }}
 								onMouseEnter={() => playSound("hover")}
 								className="cursor-pointer group w-full h-[85vh] sm:h-[74vh] border border-border bg-white/80 dark:bg-card/80 backdrop-blur-xl p-6 sm:p-10 md:p-16 hover:bg-white/90 dark:hover:bg-card/90 transition-colors shadow-2xl rounded-xl overflow-hidden"
 								whileHover={{ scale: 1.02, y: -8, rotateX: 2 }}
 								transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
 							>
-								<AnimatePresence mode="wait">
-									{swipePhase < 2 ? (
-										<motion.div key="skills-slot4" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
+								<motion.div key="skills-slot4" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
 											<div>
 												<div className="flex items-center gap-4 mb-6">
 													<div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
@@ -726,7 +589,7 @@ export default function Home() {
 													Technologies and tools I work with daily.
 												</p>
 												<div className="flex flex-wrap gap-2 max-w-lg">
-													{["Python", "TensorFlow", "PyTorch", "FastAPI", "LangChain", "Docker", "SQL", "XGBoost", "Pandas", "GCP", "Kubernetes", "GANs"].map((skill) => (
+													{["Python", "LLMs", "RAG", "LangChain", "FastAPI", "PyTorch", "TensorFlow", "Docker", "AWS", "PostgreSQL", "XGBoost", "Vertex AI"].map((skill) => (
 														<span key={skill} className="px-3 py-1.5 text-sm rounded-full bg-foreground/5 border border-border text-muted-foreground group-hover:border-foreground/20 transition-colors">
 															{skill}
 														</span>
@@ -739,60 +602,19 @@ export default function Home() {
 												<motion.span className="inline-block" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>→</motion.span>
 											</div>
 										</motion.div>
-									) : (
-										<motion.div key="certs-slot4" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
-											<div>
-												<div className="flex items-center gap-4 mb-6">
-													<div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
-														<Award className="w-6 h-6 text-foreground/70" />
-													</div>
-													<span className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">04 / 05</span>
-												</div>
-												<h2 className="text-4xl sm:text-5xl md:text-6xl font-medium mb-4 group-hover:text-foreground/80 transition-colors">
-													Certifications
-												</h2>
-												<p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-10">
-													Professional certifications and credentials.
-												</p>
-												<div className="space-y-2.5 max-w-lg">
-													{[
-														{ name: "ML Specialization", issuer: "Stanford · Coursera" },
-														{ name: "LangChain for LLM Apps", issuer: "DeepLearning.AI" },
-														{ name: "Advanced Learning Algorithms", issuer: "Stanford · Coursera" },
-													].map((c, i) => (
-														<div key={i} className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-foreground/5 border border-border group-hover:border-foreground/20 transition-colors">
-															<Award className="w-4 h-4 text-foreground/40" />
-															<div>
-																<p className="text-sm font-medium">{c.name}</p>
-																<p className="text-[11px] text-muted-foreground/50">{c.issuer}</p>
-															</div>
-														</div>
-													))}
-													<p className="text-xs text-muted-foreground/40 pl-1">+4 more credentials</p>
-												</div>
-											</div>
-											<div className="flex items-center gap-2 text-lg text-muted-foreground group-hover:text-foreground transition-colors">
-												<span>View certifications</span>
-												<motion.span className="inline-block" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>→</motion.span>
-											</div>
-										</motion.div>
-									)}
-								</AnimatePresence>
 							</motion.div>
 						</section>
 
-						{/* Dynamic Card - Position 5 (Experience / Certifications / Publications) */}
+						{/* Dynamic Card - Position 5 (Experience) */}
 						<section className="flex-shrink-0 w-[90vw] sm:w-[76vw] md:w-[66vw] h-screen flex items-center px-4 pr-8 md:pr-16">
 							<motion.div
-								onClick={() => { playSound("navigate"); savedScrollRef.current = containerRef.current?.scrollLeft ?? 0; savedProgressRef.current = scrollProgress; setActiveCard(swipePhase === 0 ? "experience" : swipePhase === 1 ? "certifications" : "publications"); }}
+								onClick={() => { playSound("navigate"); savedScrollRef.current = containerRef.current?.scrollLeft ?? 0; savedProgressRef.current = scrollProgress; setActiveCard("experience"); }}
 								onMouseEnter={() => playSound("hover")}
 								className="cursor-pointer group w-full h-[85vh] sm:h-[74vh] border border-border bg-white/80 dark:bg-card/80 backdrop-blur-xl p-6 sm:p-10 md:p-16 hover:bg-white/90 dark:hover:bg-card/90 transition-colors shadow-2xl rounded-xl overflow-hidden relative"
 								whileHover={{ scale: 1.02, y: -8, rotateX: 2 }}
 								transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
 							>
-								<AnimatePresence mode="wait">
-									{swipePhase === 0 ? (
-										<motion.div key="exp-slot5" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
+								<motion.div key="exp-slot5" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
 											<div>
 												<div className="flex items-center gap-4 mb-6">
 													<div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
@@ -804,14 +626,13 @@ export default function Home() {
 												<p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-10">My professional journey in AI and software engineering.</p>
 												<div className="space-y-4 max-w-lg">
 													{[
-														{ role: "AI Engineer", company: "CareCloud", period: "2025 — Present" },
-														{ role: "AI Developer", company: "AAI", period: "2025" },
-														{ role: "Software Intern", company: "CARE Pvt. Ltd.", period: "2024 — 2025" },
+														{ role: "AI Engineer", company: "CareCloud (MTBC)", period: "Sep 2025 — Present" },
+														{ role: "AI Engineering Intern", company: "CareCloud (MTBC)", period: "Aug 2025 — Sep 2025" },
 													].map((exp, i) => (
 														<div key={i} className="flex items-center gap-4">
 															<div className="flex flex-col items-center">
 																<div className={`w-3 h-3 rounded-full ${i === 0 ? 'bg-foreground' : 'bg-foreground/30'}`} />
-																{i < 2 && <div className="w-px h-6 bg-border mt-1" />}
+																{i < 1 && <div className="w-px h-6 bg-border mt-1" />}
 															</div>
 															<div className="flex-1">
 																<p className="text-base font-medium">{exp.role}</p>
@@ -826,98 +647,7 @@ export default function Home() {
 												<motion.span className="inline-block" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>→</motion.span>
 											</div>
 										</motion.div>
-									) : swipePhase === 1 ? (
-										<motion.div key="certs-slot5" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
-											<div>
-												<div className="flex items-center gap-4 mb-6">
-													<div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
-														<Award className="w-6 h-6 text-foreground/70" />
-													</div>
-													<span className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">05 / 05</span>
-												</div>
-												<h2 className="text-4xl sm:text-5xl md:text-6xl font-medium mb-4 group-hover:text-foreground/80 transition-colors">Certifications</h2>
-												<p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-10">Professional certifications and credentials.</p>
-												<div className="space-y-2.5 max-w-lg">
-													{[
-														{ name: "ML Specialization", issuer: "Stanford · Coursera" },
-														{ name: "LangChain for LLM Apps", issuer: "DeepLearning.AI" },
-														{ name: "Advanced Learning Algorithms", issuer: "Stanford · Coursera" },
-													].map((c, i) => (
-														<div key={i} className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-foreground/5 border border-border group-hover:border-foreground/20 transition-colors">
-															<Award className="w-4 h-4 text-foreground/40" />
-															<div>
-																<p className="text-sm font-medium">{c.name}</p>
-																<p className="text-[11px] text-muted-foreground/50">{c.issuer}</p>
-															</div>
-														</div>
-													))}
-													<p className="text-xs text-muted-foreground/40 pl-1">+4 more credentials</p>
-												</div>
-											</div>
-											<div className="flex items-center gap-2 text-lg text-muted-foreground group-hover:text-foreground transition-colors">
-												<span>View certifications</span>
-												<motion.span className="inline-block" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>→</motion.span>
-											</div>
-										</motion.div>
-									) : (
-										<motion.div key="pubs-slot5" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.3 }} className="flex flex-col h-full justify-between">
-											<div>
-												<div className="flex items-center gap-4 mb-6">
-													<div className="w-12 h-12 rounded-2xl bg-foreground/5 border border-border flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
-														<BookOpen className="w-6 h-6 text-foreground/70" />
-													</div>
-													<span className="text-xs font-medium uppercase tracking-widest text-muted-foreground/60">05 / 05</span>
-												</div>
-												<h2 className="text-4xl sm:text-5xl md:text-6xl font-medium mb-4 group-hover:text-foreground/80 transition-colors">Publications</h2>
-												<p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-10">Research papers and publications.</p>
-												<div className="space-y-3 max-w-lg">
-													<div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-foreground/5 border border-border group-hover:border-foreground/20 transition-colors">
-														<BookOpen className="w-5 h-5 text-foreground/50" />
-														<div>
-															<p className="text-sm font-medium">Biofuel Production Process</p>
-															<p className="text-xs text-muted-foreground/60">China International UGS Conference · 2025</p>
-														</div>
-													</div>
-													<div className="flex flex-wrap gap-1.5 px-1">
-														{["Process Automation", "Industrial IoT", "SCADA", "Python"].map((tag) => (
-															<span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-foreground/5 border border-border text-muted-foreground/50">{tag}</span>
-														))}
-													</div>
-												</div>
-											</div>
-											<div className="flex items-center gap-2 text-lg text-muted-foreground group-hover:text-foreground transition-colors">
-												<span>View publications</span>
-												<motion.span className="inline-block" animate={{ x: [0, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}>→</motion.span>
-											</div>
-										</motion.div>
-									)}
-								</AnimatePresence>
 
-								{/* Phase navigation dots */}
-								<div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-									{[0, 1, 2].map((phase) => (
-										<button
-											key={phase}
-											onClick={(e) => { e.stopPropagation(); playSound("swoosh"); setSwipePhase(phase); }}
-											className={`rounded-full transition-all duration-300 ${
-												swipePhase === phase ? 'w-6 h-1.5 bg-foreground/50' : 'w-1.5 h-1.5 bg-foreground/15 hover:bg-foreground/30'
-											}`}
-											title={["Experience", "Certifications", "Publications"][phase]}
-										/>
-									))}
-								</div>
-
-								{/* Swipe hint */}
-								{swipePhase < 2 && (
-									<motion.div
-										className="absolute bottom-6 right-8 flex items-center gap-1 text-[11px] text-muted-foreground/30 pointer-events-none"
-										animate={{ x: [0, 4, 0] }}
-										transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-									>
-										<span>more</span>
-										<span>→</span>
-									</motion.div>
-								)}
 							</motion.div>
 						</section>
 					</div>
@@ -937,8 +667,6 @@ export default function Home() {
 						{activeCard === "projects" && <ProjectsCard />}
 						{activeCard === "skills" && <SkillsCard />}
 						{activeCard === "experience" && <ExperienceCard />}
-						{activeCard === "certifications" && <CertificationsCard />}
-						{activeCard === "publications" && <PublicationsCard />}
 					</div>
 				</div>
 			)}

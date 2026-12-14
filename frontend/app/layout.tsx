@@ -14,7 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Syed Afraz Portfolio",
+  title: "Muhammad Usman | AI Engineer Portfolio",
   description: "Modern AI-powered portfolio with minimal design",
 };
 

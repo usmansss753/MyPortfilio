@@ -51,6 +51,76 @@ skills:
     name: NLTK
     category: NLP Tools
 
+  - id: llm
+    name: Large Language Models (LLMs)
+    category: AI Technique
+  - id: langchain
+    name: LangChain
+    category: AI Tools
+  - id: pytorch
+    name: PyTorch
+    category: Deep Learning
+  - id: cnn
+    name: CNNs
+    category: Deep Learning
+  - id: whisper
+    name: Whisper
+    category: AI Tools
+  - id: vector-db
+    name: Vector Databases
+    category: Database
+  - id: cpp
+    name: C++
+    category: Programming Language
+  - id: c
+    name: C
+    category: Programming Language
+  - id: flask
+    name: Flask
+    category: Backend Framework
+  - id: rest
+    name: REST APIs
+    category: Backend Framework
+  - id: microservices
+    name: Microservices Architecture
+    category: Backend Framework
+  - id: aws
+    name: AWS (EC2, Lambda, S3)
+    category: Cloud
+  - id: postgresql
+    name: PostgreSQL
+    category: Database
+  - id: opennebula
+    name: OpenNebula
+    category: DevOps
+  - id: powershell
+    name: PowerShell
+    category: DevOps
+  - id: shell
+    name: Shell Scripting
+    category: DevOps
+  - id: github-actions
+    name: GitHub Actions
+    category: DevOps
+  - id: git
+    name: Git
+    category: Tools
+  - id: matlab
+    name: MATLAB
+    category: Tools
+  - id: arduino
+    name: Arduino
+    category: Tools
+  - id: vivado
+    name: Vivado
+    category: Tools
+  - id: wordpress
+    name: WordPress
+    category: Tools
+  - id: figma
+    name: Figma
+    category: Tools
+
 projects:
   - id: portfolio-site
     name: AI-Powered Portfolio Website

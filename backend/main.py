@@ -121,8 +121,8 @@ async def download_cv():
         return FileResponse(
             path=str(cv_path),
             media_type="application/pdf",
-            filename="Syed_Afraz_CV.pdf",
-            headers={"Content-Disposition": "attachment; filename=Syed_Afraz_CV.pdf"},
+            filename="Muhammad_Usman_CV.pdf",
+            headers={"Content-Disposition": "attachment; filename=Muhammad_Usman_CV.pdf"},
         )
     except HTTPException:
         raise

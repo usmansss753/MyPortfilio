@@ -18,7 +18,7 @@ export function HeroCard() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
           >
-            Syed Afraz
+            Muhammad Usman
           </motion.span>
           <motion.span
             className="block"
@@ -71,7 +71,7 @@ export function HeroCard() {
         transition={{ delay: 1, duration: 0.6 }}
         className="mt-8 text-xl text-muted-foreground max-w-2xl"
       >
-        AI Engineer & ML Specialist building scalable intelligent systems
+        AI Engineer building LLM systems, voice AI & scalable backend AI infrastructure
       </motion.p>
     </div>
   );

@@ -14,7 +14,7 @@ type Message = {
 };
 
 const suggestedQuestions = [
-  "What are Afraz's top skills?",
+  "What are Usman's top skills?",
   "Tell me about his AI projects",
   "What's his work experience?",
   "What technologies does he use?",
@@ -27,7 +27,7 @@ export function ChatbotCard() {
       {
         role: "assistant",
         content:
-          "Hi! I'm an AI assistant trained on Afraz's portfolio. Ask me anything about his experience, projects, or skills!",
+          "Hi! I'm an AI assistant trained on Usman's portfolio. Ask me anything about their experience, projects, or skills!",
       },
     ]
   );
@@ -97,7 +97,7 @@ export function ChatbotCard() {
           AI Assistant
         </h1>
         <p className="text-lg text-muted-foreground">
-          Powered by RAG — ask anything about Afraz&apos;s work
+          Powered by RAG — ask anything about Usman&apos;s work
         </p>
       </div>
 
