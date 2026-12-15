@@ -47,11 +47,13 @@ def initialize_rag_engine(force_reingest=False):
     import chromadb
     import google.generativeai as genai
     from chromadb.config import Settings
-    from sentence_transformers import SentenceTransformer
 
     if _embedding_model is None:
-        print("🤖 Loading embedding model...")
-        _embedding_model = SentenceTransformer(EMBEDDING_MODEL)
+        print("🤖 Loading embedding model (ONNX, low memory)...")
+        # Same all-MiniLM-L6-v2 model, run via onnxruntime: avoids PyTorch (~300MB RAM)
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+        _embedding_model = ONNXMiniLM_L6_V2()
         print("✓ Embedding model loaded")
 
     if _gemini_model is None and GEMINI_API_KEY:
@@ -84,6 +86,11 @@ def initialize_rag_engine(force_reingest=False):
         _rebuild_collection()
 
 
+def _embed(text: str) -> list[float]:
+    """Embed a single string with the ONNX MiniLM model."""
+    return [float(x) for x in _embedding_model([text])[0]]
+
+
 def _rebuild_collection():
     """Build the portfolio_data collection from scratch using the data folder."""
     global _collection
@@ -106,7 +113,7 @@ def _rebuild_collection():
     texts = []
     for idx, doc in enumerate(documents):
         ids.append(f"doc_{idx}")
-        embeddings.append(_embedding_model.encode(doc["content"]).tolist())
+        embeddings.append(_embed(doc["content"]))
         metadatas.append(doc["metadata"])
         texts.append(doc["content"])
 
@@ -146,7 +153,7 @@ def get_relevant_docs(query: str, top_k: int = 3) -> list[dict[str, Any]]:
 
     try:
         # Generate query embedding
-        query_embedding = _embedding_model.encode(query).tolist()
+        query_embedding = _embed(query)
 
         # Query ChromaDB
         results = _collection.query(query_embeddings=[query_embedding], n_results=top_k)

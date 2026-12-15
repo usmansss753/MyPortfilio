@@ -16,7 +16,6 @@ from typing import Any
 import chromadb
 import yaml
 from chromadb.config import Settings
-from sentence_transformers import SentenceTransformer
 
 # Suppress warnings
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -215,6 +214,8 @@ def build_vector_store(documents: list[dict[str, Any]]):
     print(f"Model: {EMBEDDING_MODEL}")
 
     # Load the embedding model
+    from sentence_transformers import SentenceTransformer  # lazy: heavy, offline script only
+
     model = SentenceTransformer(EMBEDDING_MODEL)
 
     print("\n🔧 Setting up ChromaDB...")
