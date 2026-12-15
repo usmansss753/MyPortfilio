@@ -122,6 +122,26 @@ skills:
     category: Tools
 
 projects:
+  - id: ai-recruiter
+    name: AI Recruiter — Intelligent Hiring Automation Platform
+    uses: [python, fastapi, postgresql, llm]
+    relates_to: [ai, nlp]
+  - id: ai-medical-coding
+    name: AI Medical Coding Platform — Multi-Agent AI System
+    uses: [python, fastapi, langchain, rag, postgresql, docker, vector-db, microservices]
+    relates_to: [ai, nlp]
+  - id: smart-learn
+    name: Smart Learn — AI-Powered Learning Management Platform
+    uses: [python, fastapi, postgresql, react, langchain, rag, huggingface]
+    relates_to: [ai, nlp]
+  - id: health-risk-analyzer
+    name: AI Health Risk Analyzer — Smart Healthcare Kiosk
+    uses: [python, fastapi, aws, postgresql]
+    relates_to: [ai]
+  - id: adhd-diagnostic-system
+    name: ADHD Diagnostic System — CNN-Based Medical AI
+    uses: [tensorflow, cnn, python]
+    relates_to: [ai]
   - id: portfolio-site
     name: AI-Powered Portfolio Website
     uses: [nextjs, fastapi, rag, chromadb, huggingface]

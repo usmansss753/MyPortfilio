@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <circle cx="1000" cy="120" r="220" fill="#a78bfa" opacity="0.06"/>
+  <rect x="100" y="100" width="480" height="470" rx="18" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="130" y="145" font-family="system-ui, sans-serif" font-size="20" fill="#a78bfa" font-weight="600">AI Tutor</text>
+  <rect x="130" y="175" width="300" height="56" rx="14" fill="#334155" fill-opacity="1" />
+  <text x="150" y="209" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0" >Explain Newton's second law</text>
+  <rect x="220" y="250" width="330" height="86" rx="14" fill="#a78bfa" fill-opacity="0.2" stroke="#a78bfa" stroke-opacity="0.6"/>
+  <text x="240" y="282" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0" >Force equals mass times acceleration.</text>
+  <text x="240" y="308" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0" >Let's try a quiz question next.</text>
+  <rect x="135" y="470.0" width="7" height="8.0" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="149" y="453.1705803038421" width="7" height="41.65883939231586" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="163" y="451.81405146348635" width="7" height="44.37189707302727" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="177" y="467.1775998388027" width="7" height="13.644800322394689" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="191" y="454.8639500938414" width="7" height="38.27209981231713" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="205" y="450.82151450673723" width="7" height="46.35697098652554" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="219" y="464.41169003602147" width="7" height="19.176619927957034" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="233" y="456.86026802562424" width="7" height="34.27946394875156" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="247" y="450.21283506753235" width="7" height="47.57432986493527" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="261" y="461.75763029516486" width="7" height="24.484739409670265" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="275" y="459.1195777822126" width="7" height="29.76084443557479" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="289" y="450.00019586898594" width="7" height="47.99960826202814" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="303" y="459.2685416399913" width="7" height="29.462916720017397" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="317" y="461.5966592634672" width="7" height="24.806681473065638" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="331" y="450.1878528861026" width="7" height="47.62429422779481" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="345" y="456.99424319685767" width="7" height="34.01151360628467" rx="3" fill="#a78bfa" fill-opacity="0.7" />
+  <rect x="630" y="100" width="470" height="220" rx="18" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="660" y="145" font-family="system-ui, sans-serif" font-size="18" fill="#a78bfa" >Class Performance</text>
+  <rect x="670" y="210" width="38" height="80" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="730" y="170" width="38" height="120" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="790" y="195" width="38" height="95" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="850" y="140" width="38" height="150" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="910" y="160" width="38" height="130" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="970" y="120" width="38" height="170" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="630" y="350" width="225" height="220" rx="18" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="655" y="395" font-family="system-ui, sans-serif" font-size="16" fill="#a78bfa" >Study Plan</text>
+  <rect x="655" y="420" width="175" height="12" rx="6" fill="#a78bfa" fill-opacity="0.55" />
+  <rect x="655" y="450" width="130" height="12" rx="6" fill="#a78bfa" fill-opacity="0.35" />
+  <rect x="655" y="480" width="150" height="12" rx="6" fill="#a78bfa" fill-opacity="0.25" />
+  <rect x="875" y="350" width="225" height="220" rx="18" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="900" y="395" font-family="system-ui, sans-serif" font-size="16" fill="#a78bfa" >Adaptive Quiz</text>
+  <text x="900" y="470" font-family="system-ui, sans-serif" font-size="56" fill="#a78bfa" font-weight="700">8/10</text>
+</svg>

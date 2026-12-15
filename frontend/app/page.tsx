@@ -539,11 +539,11 @@ export default function Home() {
 											Projects
 										</h2>
 										<p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mb-6 sm:mb-10">
-											AI/ML projects spanning NLP, computer vision, and intelligent systems.
+											AI/ML projects spanning LLMs, RAG, voice AI, healthcare and computer vision.
 										</p>
 										{/* Project Preview Tiles */}
 										<div className="grid grid-cols-2 gap-3 max-w-lg">
-											{["Financial News Analysis", "Intrusion Detection", "Law Autocomplete", "AI Portfolio"].map((name, i) => (
+											{["AI Recruiter", "AI Medical Coding", "Smart Learn", "Health Risk Analyzer"].map((name, i) => (
 												<div key={name} className="px-4 py-3 rounded-xl bg-foreground/5 border border-border group-hover:border-foreground/20 transition-colors">
 													<span className="text-xs text-muted-foreground/40 font-mono">0{i + 1}</span>
 													<p className="text-sm font-medium mt-0.5">{name}</p>
