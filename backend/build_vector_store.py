@@ -214,7 +214,9 @@ def build_vector_store(documents: list[dict[str, Any]]):
     print(f"Model: {EMBEDDING_MODEL}")
 
     # Load the embedding model
-    from sentence_transformers import SentenceTransformer  # lazy: heavy, offline script only
+    from sentence_transformers import (
+        SentenceTransformer,  # lazy: heavy, offline script only
+    )
 
     model = SentenceTransformer(EMBEDDING_MODEL)
 

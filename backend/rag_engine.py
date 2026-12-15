@@ -17,7 +17,9 @@ load_dotenv()
 
 # Using Google Gemini API (free tier)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # override via env var
+GEMINI_MODEL = os.getenv(
+    "GEMINI_MODEL", "gemini-3.5-flash-lite"
+)  # override via env var
 
 # Configuration
 CHROMA_DB_DIR = Path(__file__).parent / "chroma_db"
