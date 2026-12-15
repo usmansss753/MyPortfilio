@@ -193,58 +193,16 @@ export default function Home() {
 		setActiveCard(null);
 	}, [playSound]);
 
-	// Download CV handler
-	const handleDownloadCV = async (e: React.MouseEvent) => {
+	// Download CV handler (static file served from /public, no backend needed)
+	const handleDownloadCV = (e: React.MouseEvent) => {
 		e.preventDefault();
 		e.stopPropagation();
-		
-		try {
-			const apiUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-			console.log('Fetching CV from:', `${apiUrl}/api/download-cv`);
-			
-			const response = await fetch(`${apiUrl}/api/download-cv`, {
-				method: 'GET',
-				headers: {
-					'Accept': 'application/pdf',
-				},
-			});
-			
-			console.log('Response status:', response.status);
-			
-			if (!response.ok) {
-				const contentType = response.headers.get('content-type');
-				let errorMessage = `Failed to download CV: ${response.status}`;
-				
-				if (contentType?.includes('application/json')) {
-					const errorData = await response.json();
-					errorMessage = errorData.detail || errorMessage;
-				}
-				
-				console.error('Download failed:', errorMessage);
-				throw new Error(errorMessage);
-			}
-
-			const blob = await response.blob();
-			console.log('Blob size:', blob.size, 'bytes');
-			
-			const url = window.URL.createObjectURL(blob);
-			const a = document.createElement('a');
-			a.href = url;
-			a.download = 'Muhammad_Usman_CV.pdf';
-			document.body.appendChild(a);
-			a.click();
-			
-			setTimeout(() => {
-				window.URL.revokeObjectURL(url);
-				document.body.removeChild(a);
-			}, 100);
-			
-			console.log('✓ CV downloaded successfully');
-		} catch (error) {
-			console.error('Error downloading CV:', error);
-			const message = error instanceof Error ? error.message : 'Failed to download CV';
-			alert(`${message}\n\nPlease make sure the backend server is running.`);
-		}
+		const a = document.createElement('a');
+		a.href = '/Muhammad_Usman_CV.pdf';
+		a.download = 'Muhammad_Usman_CV.pdf';
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
 	};
 
 	const currentSectionLabels = ["Home", "AI Chat", "Projects", "Skills", "Experience"];
