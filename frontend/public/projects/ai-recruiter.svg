@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <circle cx="1000" cy="120" r="220" fill="#38bdf8" opacity="0.06"/>
+  <text x="100" y="110" font-family="system-ui, sans-serif" font-size="28" fill="#38bdf8" font-weight="600">Candidate Ranking</text>
+  <rect x="100" y="160" width="560" height="54" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="124" y="193" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0" >Candidate A</text>
+  <rect x="300" y="181" width="288.0" height="12" rx="6" fill="#38bdf8" fill-opacity="0.55" />
+  <text x="615" y="193" font-family="system-ui, sans-serif" font-size="15" fill="#38bdf8" >96</text>
+  <rect x="100" y="230" width="560" height="54" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="124" y="263" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0" >Candidate B</text>
+  <rect x="300" y="251" width="264.0" height="12" rx="6" fill="#38bdf8" fill-opacity="0.55" />
+  <text x="615" y="263" font-family="system-ui, sans-serif" font-size="15" fill="#38bdf8" >88</text>
+  <rect x="100" y="300" width="560" height="54" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="124" y="333" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0" >Candidate C</text>
+  <rect x="300" y="321" width="237.0" height="12" rx="6" fill="#38bdf8" fill-opacity="0.55" />
+  <text x="615" y="333" font-family="system-ui, sans-serif" font-size="15" fill="#38bdf8" >79</text>
+  <rect x="100" y="370" width="560" height="54" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="124" y="403" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0" >Candidate D</text>
+  <rect x="300" y="391" width="192.0" height="12" rx="6" fill="#38bdf8" fill-opacity="0.55" />
+  <text x="615" y="403" font-family="system-ui, sans-serif" font-size="15" fill="#38bdf8" >64</text>
+  <rect x="100" y="440" width="560" height="54" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="124" y="473" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0" >Candidate E</text>
+  <rect x="300" y="461" width="153.0" height="12" rx="6" fill="#38bdf8" fill-opacity="0.55" />
+  <text x="615" y="473" font-family="system-ui, sans-serif" font-size="15" fill="#38bdf8" >51</text>
+  <rect x="740" y="160" width="360" height="334" rx="16" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <text x="770" y="200" font-family="system-ui, sans-serif" font-size="18" fill="#38bdf8" >Live AI Interview</text>
+  <rect x="775" y="340.0" width="7" height="20.0" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="788" y="311.0102040743039" width="7" height="77.9795918513922" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="801" y="295.6547621505193" width="7" height="108.69047569896141" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="814" y="301.1555785008007" width="7" height="97.68884299839866" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="827" y="324.9255332429843" width="7" height="50.148933514031455" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="840" y="324.2147547539671" width="7" height="51.57049049206579" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="853" y="300.77909024138853" width="7" height="98.4418195172229" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="866" y="295.78963243190503" width="7" height="108.42073513618993" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="879" y="311.5930012957455" width="7" height="76.81399740850895" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="892" y="339.24337447820426" width="7" height="21.513251043591474" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="905" y="310.4356030576545" width="7" height="79.12879388469102" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="918" y="295.53242947553497" width="7" height="108.93514104893002" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="931" y="301.5430491360273" width="7" height="96.91390172794533" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="944" y="325.64057369427917" width="7" height="48.71885261144169" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="957" y="323.5084391836633" width="7" height="52.98312163267341" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="970" y="300.41369080127487" width="7" height="99.17261839745031" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="983" y="295.9370021881907" width="7" height="108.12599562361856" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="996" y="312.1838299493334" width="7" height="75.63234010133313" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1009" y="338.48696287504885" width="7" height="23.0260742499023" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1022" y="309.86936070115297" width="7" height="80.26127859769409" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1035" y="295.42266899373084" width="7" height="109.15466201253834" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1048" y="301.941392598568" width="7" height="96.11721480286408" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1061" y="326.3596739464433" width="7" height="47.280652107113355" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <rect x="1074" y="322.80678622671974" width="7" height="54.386427546560526" rx="3" fill="#38bdf8" fill-opacity="0.8" />
+  <circle cx="920" cy="440" r="26" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8"/>
+  <text x="905" y="447" font-family="system-ui, sans-serif" font-size="18" fill="#38bdf8" >REC</text>
+</svg>

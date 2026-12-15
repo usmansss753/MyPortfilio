@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import {
 	SiPython, SiTensorflow, SiPytorch, SiFastapi, SiDocker, SiNumpy, SiPandas, SiScikitlearn,
 	SiGooglecloud, SiAmazonwebservices, SiGit, SiLangchain, SiOpenai, SiFlask, SiPostgresql,
-	SiCplusplus, SiC, SiJavascript, SiGithubactions, SiOpencv, SiHuggingface, SiStreamlit,
+	SiCplusplus, SiC, SiJavascript, SiGithubactions, SiOpencv, SiHuggingface, SiStreamlit, SiReact, SiNextdotjs,
 	SiArduino, SiFigma, SiWordpress, SiGnubash, SiOpennebula, SiSpacy, SiPlotly,
 } from "react-icons/si";
 import {
 	TbBrain, TbRobot, TbCloud, TbApi, TbVectorTriangle, TbMicrophone, TbHierarchy2,
-	TbBrandPowershell, TbCpu, TbEar, TbTools, TbServer2,
+	TbBrandPowershell, TbCpu, TbEar, TbTools, TbServer2, TbPlugConnected, TbLock, TbChartDots,
 } from "react-icons/tb";
 
 const ic = "w-4 h-4";
@@ -29,6 +29,9 @@ const skills = [
 			{ name: "CNNs", icon: <TbCpu className={ic} />, level: 85 },
 			{ name: "NLP", icon: <TbEar className={ic} />, level: 88 },
 			{ name: "Whisper", icon: <TbMicrophone className={ic} />, level: 80 },
+			{ name: "OpenAI APIs / LiveKit", icon: <TbMicrophone className={ic} />, level: 85 },
+			{ name: "XGBoost", icon: <TbChartDots className={ic} />, level: 80 },
+			{ name: "NLTK", icon: <TbEar className={ic} />, level: 78 },
 			{ name: "Hugging Face", icon: <SiHuggingface className={ic} />, level: 82 },
 			{ name: "Scikit-learn", icon: <SiScikitlearn className={ic} />, level: 88 },
 			{ name: "OpenCV", icon: <SiOpencv className={ic} />, level: 78 },
@@ -54,6 +57,8 @@ const skills = [
 			{ name: "REST APIs", icon: <TbApi className={ic} />, level: 92 },
 			{ name: "Microservices", icon: <TbHierarchy2 className={ic} />, level: 85 },
 			{ name: "PostgreSQL", icon: <SiPostgresql className={ic} />, level: 85 },
+			{ name: "WebSockets", icon: <TbPlugConnected className={ic} />, level: 82 },
+			{ name: "JWT / OAuth2", icon: <TbLock className={ic} />, level: 82 },
 		],
 	},
 	{
@@ -76,6 +81,14 @@ const skills = [
 			{ name: "Pandas", icon: <SiPandas className={ic} />, level: 90 },
 			{ name: "NumPy", icon: <SiNumpy className={ic} />, level: 90 },
 			{ name: "Plotly", icon: <SiPlotly className={ic} />, level: 75 },
+		],
+	},
+	{
+		category: "Frontend",
+		icon: <SiReact className="w-5 h-5" />,
+		items: [
+			{ name: "React", icon: <SiReact className={ic} />, level: 75 },
+			{ name: "Next.js", icon: <SiNextdotjs className={ic} />, level: 75 },
 			{ name: "Streamlit", icon: <SiStreamlit className={ic} />, level: 85 },
 		],
 	},

@@ -7,6 +7,51 @@ import { useAudio } from "@/components/audio-provider";
 
 const projects = [
 	{
+		id: "ai-recruiter",
+		title: "AI Recruiter — Intelligent Hiring Automation Platform",
+		description: "LLM-powered resume ranking and real-time AI voice interviews",
+		longDescription:
+			"An AI-powered recruitment system that automatically ranks candidate resumes against job descriptions using LLM-based semantic analysis. Includes resume parsing, candidate scoring and ranking pipelines powered by OpenAI models, plus real-time AI interviews built on LiveKit voice infrastructure integrated with OpenAI conversational APIs. Automates candidate evaluation and HR analytics to improve hiring efficiency.",
+		technologies: ["Python", "FastAPI", "PostgreSQL", "OpenAI", "LiveKit", "LLMs"],
+		image: "/projects/ai-recruiter.svg",
+	},
+	{
+		id: "ai-medical-coding",
+		title: "AI Medical Coding Platform — Multi-Agent AI System",
+		description: "Multi-agent hierarchical RAG system automating ICD/CPT medical coding",
+		longDescription:
+			"A multi-agent AI medical coding platform leveraging Hierarchical Retrieval-Augmented Generation (RAG), multi-corpus retrieval and search-based reasoning pipelines to automate ICD/CPT coding workflows. Built as a microservices architecture with a configurable rules engine for scalable, context-aware AI-assisted coding. Retrieval pipelines integrate clinical documentation, coding guidelines and medical knowledge sources, reaching approximately 80% coding accuracy in production-oriented healthcare workflows while reducing manual coding effort.",
+		technologies: ["Python", "FastAPI", "LangChain", "OpenAI GPT", "RAG", "PostgreSQL", "Docker", "Vector Databases"],
+		image: "/projects/ai-medical-coding.svg",
+	},
+	{
+		id: "smart-learn",
+		title: "Smart Learn — AI-Powered Learning Management Platform",
+		description: "LLM-driven personalized education with a real-time voice AI tutor",
+		longDescription:
+			"A comprehensive AI-powered learning platform integrating Large Language Models to deliver personalized education. Features a real-time voice-enabled AI tutor that answers chapter- and subject-specific questions while restricting responses to the prescribed curriculum, RAG pipelines for AI-generated lectures, quizzes, assessments, study plans and summaries, adaptive testing with OpenAI GPT models, and modules for accent learning, speech therapy and AI-generated video lectures. Real-time dashboards serve students, teachers, parents, coordinators and administrators. Won an AI Project Excellence Award.",
+		technologies: ["Python", "FastAPI", "PostgreSQL", "React", "OpenAI GPT", "LangChain", "RAG", "WebSockets", "HuggingFace", "spaCy"],
+		image: "/projects/smart-learn.svg",
+	},
+	{
+		id: "health-risk-analyzer",
+		title: "AI Health Risk Analyzer — Smart Healthcare Kiosk",
+		description: "Real-time health risk assessment for IoT-based medical kiosks",
+		longDescription:
+			"An AI-powered health risk assessment system integrated with IoT-based medical kiosks. It processes patient vital signs and generates automated health risk reports using serverless AI pipelines on AWS Lambda and cloud infrastructure.",
+		technologies: ["Python", "FastAPI", "AWS Lambda", "PostgreSQL", "IoT"],
+		image: "/projects/health-risk-analyzer.svg",
+	},
+	{
+		id: "adhd-diagnostic-system",
+		title: "ADHD Diagnostic System — CNN-Based Medical AI",
+		description: "CNN classifying ADHD subtypes from MRI brain imaging",
+		longDescription:
+			"A convolutional neural network designed to classify ADHD subtypes from MRI brain imaging data, with medical image preprocessing and deep learning pipelines built using TensorFlow, Keras, OpenCV and NumPy.",
+		technologies: ["TensorFlow", "Keras", "OpenCV", "NumPy", "CNN"],
+		image: "/projects/adhd-diagnostic-system.svg",
+	},
+	{
 		id: "portfolio-site",
 		title: "AI Portfolio Website",
 		description: "A fully responsive portfolio website built with Next.js",

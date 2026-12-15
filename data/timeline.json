@@ -33,7 +33,11 @@
     "degree": "B.S. Computer Engineering",
     "institution": "Ghulam Ishaq Khan Institute of Engineering Sciences and Technology (GIKI)",
     "period": "2021 - 2025",
-    "coursework": ["Machine Learning", "Computer Vision", "Digital Signal Processing"]
+    "coursework": [
+      "Machine Learning",
+      "Computer Vision",
+      "Digital Signal Processing"
+    ]
   },
   {
     "type": "achievements",
@@ -41,16 +45,6 @@
       "AI Project Excellence Award for developing innovative educational AI systems.",
       "Developed a real-time AI health risk analyzer integrated with medical kiosks.",
       "Beaconhouse Inter-Cup Badminton Champion."
-    ]
-  },
-  {
-    "type": "professional-projects",
-    "projects": [
-      {"name": "AI Recruiter", "description": "AI-powered recruitment platform that ranks resumes against job descriptions with LLM-based semantic analysis, runs real-time AI voice interviews (LiveKit + OpenAI), on FastAPI and PostgreSQL.", "tech": ["Python", "FastAPI", "PostgreSQL", "OpenAI", "LiveKit"]},
-      {"name": "AI Medical Coding Platform", "description": "Multi-agent system using Hierarchical RAG, multi-corpus retrieval and a configurable rules engine in a microservices architecture to automate ICD/CPT coding; ~80% coding accuracy.", "tech": ["Python", "FastAPI", "LangChain", "OpenAI GPT", "RAG", "PostgreSQL", "Docker"]},
-      {"name": "Smart Learn", "description": "AI-powered learning platform with a real-time voice AI tutor restricted to the curriculum, RAG-generated lectures/quizzes/study plans, adaptive testing, accent learning, speech therapy, AI video lectures, and role-based dashboards.", "tech": ["Python", "FastAPI", "PostgreSQL", "React", "OpenAI GPT", "LangChain", "WebSockets", "HuggingFace", "spaCy", "JWT", "OAuth2"]},
-      {"name": "AI Health Risk Analyzer", "description": "Health risk assessment system integrated with IoT medical kiosks; processes vital signs into automated risk reports using serverless AWS Lambda pipelines.", "tech": ["Python", "FastAPI", "AWS", "PostgreSQL"]},
-      {"name": "ADHD Diagnostic System", "description": "CNN that classifies ADHD subtypes from MRI brain imaging data, with medical image preprocessing and deep learning pipelines.", "tech": ["TensorFlow", "Keras", "OpenCV", "NumPy"]}
     ]
   }
 ]

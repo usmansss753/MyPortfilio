@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0f172a"/>
+  <circle cx="1000" cy="120" r="220" fill="#fbbf24" opacity="0.06"/>
+  <text x="100" y="110" font-family="system-ui, sans-serif" font-size="28" fill="#fbbf24" font-weight="600">MRI → CNN → ADHD subtype</text>
+  <rect x="100" y="170" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="148" cy="218" rx="30" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M148 184 V252" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="210" y="170" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="258" cy="218" rx="33" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M258 184 V252" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="320" y="170" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="368" cy="218" rx="36" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M368 184 V252" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="100" y="280" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="148" cy="328" rx="33" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M148 294 V362" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="210" y="280" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="258" cy="328" rx="36" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M258 294 V362" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="320" y="280" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="368" cy="328" rx="30" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M368 294 V362" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="100" y="390" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="148" cy="438" rx="36" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M148 404 V472" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="210" y="390" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="258" cy="438" rx="30" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M258 404 V472" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="320" y="390" width="96" height="96" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <ellipse cx="368" cy="438" rx="33" ry="36" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="2" fill="#fbbf24" fill-opacity="0.08"/>
+  <path d="M368 404 V472" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <rect x="500" y="270.0" width="70" height="260" rx="10" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24"/>
+  <text x="508" y="560.0" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" >Conv</text>
+  <path d="M572 400 H618" stroke="#fbbf24" stroke-opacity="0.5" stroke-dasharray="5 5"/>
+  <rect x="620" y="300.0" width="70" height="200" rx="10" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24"/>
+  <text x="628" y="530.0" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" >Pool</text>
+  <path d="M692 400 H738" stroke="#fbbf24" stroke-opacity="0.5" stroke-dasharray="5 5"/>
+  <rect x="740" y="325.0" width="70" height="150" rx="10" fill="#fbbf24" fill-opacity="0.25" stroke="#fbbf24"/>
+  <text x="748" y="505.0" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" >Conv</text>
+  <path d="M812 400 H858" stroke="#fbbf24" stroke-opacity="0.5" stroke-dasharray="5 5"/>
+  <rect x="860" y="350.0" width="70" height="100" rx="10" fill="#fbbf24" fill-opacity="0.30000000000000004" stroke="#fbbf24"/>
+  <text x="868" y="480.0" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" >Dense</text>
+  <rect x="980" y="170" width="130" height="50" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <rect x="990" y="206" width="77.0" height="6" rx="3" fill="#fbbf24" fill-opacity="0.8" />
+  <text x="990" y="194" font-family="system-ui, sans-serif" font-size="14" fill="#e2e8f0" >Subtype A</text>
+  <rect x="980" y="240" width="130" height="50" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <rect x="990" y="276" width="22.0" height="6" rx="3" fill="#fbbf24" fill-opacity="0.8" />
+  <text x="990" y="264" font-family="system-ui, sans-serif" font-size="14" fill="#e2e8f0" >Subtype B</text>
+  <rect x="980" y="310" width="130" height="50" rx="10" fill="#1e293b" fill-opacity="1" stroke="#334155"/>
+  <rect x="990" y="346" width="11.0" height="6" rx="3" fill="#fbbf24" fill-opacity="0.8" />
+  <text x="990" y="334" font-family="system-ui, sans-serif" font-size="14" fill="#e2e8f0" >Healthy</text>
+</svg>
